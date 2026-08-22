@@ -10,6 +10,13 @@ public static class LeaveHoursCalculator
     private static readonly TimeOnly LunchBreakStart = new(12, 0);
     private static readonly TimeOnly LunchBreakEnd = new(13, 0);
 
+    // 表單時間輸入允許的最小粒度；限制粒度可從源頭避免任意分鐘造成的換算邊界問題
+    public const int TimeGranularityMinutes = 30;
+
+    // 用 tick 取模判斷是否對齊粒度，同時涵蓋秒與更細單位的竄改輸入
+    public static bool IsAlignedToGranularity(TimeOnly time) =>
+        time.Ticks % TimeSpan.FromMinutes(TimeGranularityMinutes).Ticks == 0;
+
     // 以小時計時長；四捨五入至 0.5 小時
     // 同日與跨日皆套用固定上班時段與午休扣除；跨日另加中間完整天數（每天固定 8 小時），
     // 首尾（或同日單段）時段夾在上班時段內並扣除與午休重疊的時間
