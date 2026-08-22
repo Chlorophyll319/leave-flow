@@ -48,7 +48,7 @@
 
             <div class="mb-3" data-hourly-fields>
                 <label asp-for="StartTime" class="form-label"></label>
-                <input asp-for="StartTime" class="form-control" />
+                <input asp-for="StartTime" class="form-control" step="1800" />
                 <span asp-validation-for="StartTime" class="text-danger"></span>
             </div>
 
@@ -60,7 +60,7 @@
 
             <div class="mb-3" data-hourly-fields>
                 <label asp-for="EndTime" class="form-label"></label>
-                <input asp-for="EndTime" class="form-control" />
+                <input asp-for="EndTime" class="form-control" step="1800" />
                 <span asp-validation-for="EndTime" class="text-danger"></span>
             </div>
 
